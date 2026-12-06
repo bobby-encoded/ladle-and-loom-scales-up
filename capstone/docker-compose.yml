@@ -1,0 +1,15 @@
+name: ladle-and-loom-capstone
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: loom
+      POSTGRES_PASSWORD: local-lab-only
+      POSTGRES_DB: postgres
+    ports: ["127.0.0.1:55440:5432"]
+    volumes:
+      - ./db/create-databases.sql:/docker-entrypoint-initdb.d/01-create-databases.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "loom", "-d", "postgres"]
+      interval: 2s
+      retries: 30

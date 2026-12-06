@@ -1,0 +1,13 @@
+name: ladle-and-loom-lab-07
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: loom
+      POSTGRES_PASSWORD: local-lab-only
+      POSTGRES_DB: shop
+    ports: ["127.0.0.1:55607:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "loom", "-d", "shop"]
+      interval: 2s
+      retries: 30

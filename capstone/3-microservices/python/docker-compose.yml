@@ -1,0 +1,63 @@
+# Starts the database, a message broker and the three Python services, each in its own container.
+# Every line of this file is explained in capstone/docs/how-it-runs.md, section 3.
+#   docker compose up -d --build --wait      then, from 3-microservices:  python3 day.py
+#   docker compose down -v                    when you're done
+name: ladle-and-loom-capstone
+include:
+  - ../../docker-compose.yml
+
+# What the three services have in common: wait for the database, and say when they're ready.
+x-service: &service
+  depends_on:
+    db:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+    interval: 2s
+    retries: 30
+
+services:
+  # RabbitMQ, the message broker. Its web screen is at http://localhost:55473 (loom / local-lab-only):
+  # open Queues there while the day runs to watch messages arrive and leave.
+  broker:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: loom
+      RABBITMQ_DEFAULT_PASS: local-lab-only
+    ports: ["127.0.0.1:55472:5672", "127.0.0.1:55473:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 3s
+      retries: 30
+
+  stock:
+    <<: *service
+    build: ./stock-service
+    environment:
+      DATABASE_URL: postgresql://loom:local-lab-only@db:5432/stock_db
+    ports: ["127.0.0.1:55451:8000"]
+
+  payments:
+    <<: *service
+    build: ./payments-service
+    depends_on:
+      db: { condition: service_healthy }
+      broker: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://loom:local-lab-only@db:5432/payments_db
+      BROKER_URL: amqp://loom:local-lab-only@broker:5672
+    ports: ["127.0.0.1:55452:8000"]
+
+  storefront:
+    <<: *service
+    build: ./storefront
+    depends_on:
+      db: { condition: service_healthy }
+      broker: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://loom:local-lab-only@db:5432/orders_db
+      BROKER_URL: amqp://loom:local-lab-only@broker:5672
+      # Inside the compose network, services find each other by name. Nothing here says "localhost".
+      STOCK_URL: http://stock:8000
+      PAYMENTS_URL: http://payments:8000
+    ports: ["127.0.0.1:55450:8000"]

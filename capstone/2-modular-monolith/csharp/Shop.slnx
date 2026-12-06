@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Shop.Catalogue/Shop.Catalogue.csproj" />
+  <Project Path="Shop.Host/Shop.Host.csproj" />
+  <Project Path="Shop.Ordering/Shop.Ordering.csproj" />
+  <Project Path="Shop.Payments/Shop.Payments.csproj" />
+  <Project Path="Shop.Platform/Shop.Platform.csproj" />
+  <Project Path="Shop.Reporting/Shop.Reporting.csproj" />
+  <Project Path="Shop.Stock/Shop.Stock.csproj" />
+  <Project Path="Shop.Tests/Shop.Tests.csproj" />
+</Solution>

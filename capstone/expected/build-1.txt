@@ -1,0 +1,14 @@
+Build 1: one app, one database, one transaction per checkout
+
+  3141  maya buys a pour-over set      -> confirmed
+  2718  leo buys the last linen throw  -> confirmed
+  2719  maya wants a linen throw too   -> sold out, not charged
+  2720  leo's card is declined         -> card declined, nothing reserved
+
+  order page    order 3141: maya, Ceramic pour-over set, $64.50, order confirmed, payment captured
+  sales report  2 orders paid, $183.50
+  stock         LL-LINEN-THROW 0, LL-OAK-LADLE 5, LL-POUR-SET 2
+  orders        2 confirmed
+
+  network calls in one checkout: 0   databases: 1   things to deploy: 1
+  a change to the stock table can break: any query in this file

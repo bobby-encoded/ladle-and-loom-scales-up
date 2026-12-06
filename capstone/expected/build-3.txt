@@ -1,0 +1,23 @@
+Build 3: three services over HTTP, three databases, a saga for each checkout
+
+  3141  maya buys a pour-over set      -> confirmed
+  2718  leo buys the last linen throw  -> confirmed
+  2719  maya wants a linen throw too   -> sold out, not charged
+  2720  leo's card is declined         -> card declined, nothing reserved
+
+  order page    order 3141: maya, Ceramic pour-over set, $64.50, order confirmed, payment captured
+  sales report  2 orders paid, $183.50
+  stock         LL-LINEN-THROW 0, LL-OAK-LADLE 5, LL-POUR-SET 2
+  orders        2 confirmed
+
+  payment events through the broker: 2 published, 2 applied to the sales report
+  a message the storefront can't read arrives -> dead-lettered: 1 | sales report: 2 orders paid, $183.50
+  order 3141's payment is sent again with the same key -> payment rows for that order: 1
+  the payments service goes down
+  2721  maya buys an oak ladle         -> payments unavailable: stock released, order cancelled
+  order page    order 3141: maya, Ceramic pour-over set, $64.50, order confirmed, payment status unavailable right now
+  sales report  2 orders paid, $183.50 (from the read model, no call to payments)
+  stock         LL-LINEN-THROW 0, LL-OAK-LADLE 5, LL-POUR-SET 2
+
+  network calls in one checkout: 3   databases: 3   things to deploy: 3
+  a change to the stock table can break: the stock service, and nothing else

@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Shop.AppHost/Shop.AppHost.csproj" />
+  <Project Path="Shop.Day/Shop.Day.csproj" />
+  <Project Path="Shop.Payments/Shop.Payments.csproj" />
+  <Project Path="Shop.ServiceDefaults/Shop.ServiceDefaults.csproj" />
+  <Project Path="Shop.Stock/Shop.Stock.csproj" />
+  <Project Path="Shop.Storefront/Shop.Storefront.csproj" />
+  <Project Path="Shop.Tests/Shop.Tests.csproj" />
+</Solution>

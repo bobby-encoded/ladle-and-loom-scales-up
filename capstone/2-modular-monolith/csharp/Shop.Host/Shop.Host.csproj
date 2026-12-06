@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Shop.Platform/Shop.Platform.csproj" />
+    <ProjectReference Include="../Shop.Ordering/Shop.Ordering.csproj" />
+    <ProjectReference Include="../Shop.Stock/Shop.Stock.csproj" />
+    <ProjectReference Include="../Shop.Payments/Shop.Payments.csproj" />
+    <ProjectReference Include="../Shop.Reporting/Shop.Reporting.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Shop.Platform/Shop.Platform.csproj" />
+    <ProjectReference Include="../Shop.Ordering/Shop.Ordering.csproj" />
+    <ProjectReference Include="../Shop.Stock/Shop.Stock.csproj" />
+    <ProjectReference Include="../Shop.Payments/Shop.Payments.csproj" />
+    <ProjectReference Include="../Shop.Reporting/Shop.Reporting.csproj" />
+  </ItemGroup>
+</Project>
